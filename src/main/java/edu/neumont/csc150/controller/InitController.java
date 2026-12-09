@@ -2,10 +2,13 @@ package edu.neumont.csc150.controller;
 
 import edu.neumont.csc150.model.enums.SceneType;
 import edu.neumont.csc150.service.*;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import javafx.scene.paint.Color;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public final class InitController {
     private static GameController gameController;
@@ -30,10 +33,17 @@ public final class InitController {
 
     public static void init(Stage stage) {
         stage.setTitle("Input Window (Focus on Me!)");
+        // Near-invisible overlay covering the whole screen (and therefore the terminal).
+        // Alpha must be slightly above 0, otherwise the OS passes mouse events through it.
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
         StackPane root = new StackPane();
-        scene = new Scene(root, 350, 200);
-        stage.setX(Screen.getPrimary().getVisualBounds().getMaxX() - scene.getWidth());
-        stage.setY(Screen.getPrimary().getVisualBounds().getMaxY() - scene.getHeight() - 50);
+        root.setStyle("-fx-background-color: rgba(0, 0, 0, 0.01);");
+        scene = new Scene(root, bounds.getWidth(), bounds.getHeight());
+        scene.setFill(Color.TRANSPARENT);
+        stage.initStyle(StageStyle.TRANSPARENT);
+        stage.setAlwaysOnTop(true);
+        stage.setX(bounds.getMinX());
+        stage.setY(bounds.getMinY());
         stage.setScene(scene);
         stage.show();
 
